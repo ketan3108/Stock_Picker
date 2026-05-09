@@ -116,6 +116,11 @@ def load_csv_to_db(db: Session, csv_path: Optional[Path] = None, score_date: Opt
 
     df["score_date"] = score_date
 
+    # Drop existing data to ensure schema consistency
+    from sqlalchemy import text
+    db.execute(text("DELETE FROM stocks"))
+    db.execute(text("DELETE FROM stock_history"))
+
     stock_dicts: List[Dict] = []
     history_dicts: List[Dict] = []
 

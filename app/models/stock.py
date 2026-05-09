@@ -1,5 +1,5 @@
 from datetime import datetime
-from typing import Optional
+from typing import Optional, List
 
 from pydantic import BaseModel, Field
 
@@ -147,6 +147,75 @@ class ScreenerRequest(BaseModel):
 
 class WatchlistCreate(BaseModel):
     ticker: str
+
+
+class RealTimeData(BaseModel):
+    """Real-time market data for a stock"""
+    current_price: Optional[float] = Field(None, description="Current stock price")
+    change: Optional[float] = Field(None, description="Price change from previous close")
+    change_pct: Optional[float] = Field(None, description="Percentage change")
+    volume: Optional[int] = Field(None, description="Trading volume")
+    market_cap: Optional[float] = Field(None, description="Market capitalization")
+    week_52_high: Optional[float] = Field(None, description="52-week high")
+    week_52_low: Optional[float] = Field(None, description="52-week low")
+    avg_volume: Optional[int] = Field(None, description="Average volume")
+    beta: Optional[float] = Field(None, description="Beta coefficient")
+
+
+class TechnicalIndicators(BaseModel):
+    """Technical analysis indicators"""
+    rsi: Optional[float] = Field(None, description="Relative Strength Index (0-100)")
+    above_sma_20: Optional[bool] = Field(None, description="Price above 20-day SMA")
+    above_sma_50: Optional[bool] = Field(None, description="Price above 50-day SMA")
+    above_sma_200: Optional[bool] = Field(None, description="Price above 200-day SMA")
+    sma_20: Optional[float] = Field(None, description="20-day Simple Moving Average")
+    sma_50: Optional[float] = Field(None, description="50-day Simple Moving Average")
+    sma_200: Optional[float] = Field(None, description="200-day Simple Moving Average")
+
+
+class Headline(BaseModel):
+    """Individual news headline"""
+    title: Optional[str] = Field(None, description="Headline title")
+    url: Optional[str] = Field(None, description="Article URL")
+    published: Optional[str] = Field(None, description="Publication date")
+
+
+class NewsSentiment(BaseModel):
+    """News sentiment analysis"""
+    sentiment_score: Optional[float] = Field(None, description="Overall sentiment score")
+    news_count: Optional[int] = Field(None, description="Number of recent news articles")
+    headlines: Optional[List[Headline]] = Field(None, description="Recent news headlines")
+
+
+class ValidationResult(BaseModel):
+    """AI validation results for stock picks"""
+    overall_score: Optional[float] = Field(None, description="Validation score (0-100)")
+    confidence_level: Optional[str] = Field(None, description="Confidence level (HIGH/MEDIUM/LOW)")
+    checks_passed: Optional[float] = Field(None, description="Number of validation checks passed")
+    total_checks: Optional[int] = Field(None, description="Total validation checks")
+    issues: Optional[list] = Field(None, description="List of validation issues")
+    strengths: Optional[list] = Field(None, description="List of validation strengths")
+    recommendation: Optional[str] = Field(None, description="Investment recommendation")
+
+
+class SectorComparison(BaseModel):
+    """Sector performance comparison"""
+    sector_performance: Optional[float] = Field(None, description="Sector performance (%)")
+    stock_vs_sector: Optional[str] = Field(None, description="Stock valuation vs sector")
+    sector_rank: Optional[str] = Field(None, description="Stock ranking within sector")
+
+
+class EnhancedStockDetail(StockDetail):
+    """Enhanced stock detail with real-time data and validation"""
+    realtime_data: Optional[RealTimeData]
+    technical_indicators: Optional[TechnicalIndicators]
+    news_sentiment: Optional[NewsSentiment]
+    validation: Optional[ValidationResult]
+    sector_comparison: Optional[SectorComparison]
+    investment_thesis: Optional[str] = Field(None, description="AI-generated investment thesis")
+
+    class Config:
+        from_attributes = True
 
 
 class WatchlistItem(BaseModel):

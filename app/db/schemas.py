@@ -38,17 +38,17 @@ class Stock(Base):
     gross_margin = Column(Float, nullable=True)
     operating_margin = Column(Float, nullable=True)
     net_margin = Column(Float, nullable=True)
-    ebitda_margin = Column(Float, nullable=True)
 
-    revenue_growth = Column(Float, nullable=True)
-    earnings_growth = Column(Float, nullable=True)
-    earnings_quarterly_growth = Column(Float, nullable=True)
+    roic = Column(Float, nullable=True)
+    revenue_growth_3y = Column(Float, nullable=True)
+    eps_growth = Column(Float, nullable=True)
+    fcf_growth = Column(Float, nullable=True)
 
     pe = Column(Float, nullable=True)
     forward_pe = Column(Float, nullable=True)
-    price_to_book = Column(Float, nullable=True)
-    price_to_sales = Column(Float, nullable=True)
     ev_to_ebitda = Column(Float, nullable=True)
+    price_to_sales = Column(Float, nullable=True)
+    price_to_book = Column(Float, nullable=True)
     fcf_yield = Column(Float, nullable=True)
     earnings_yield = Column(Float, nullable=True)
 
@@ -57,18 +57,14 @@ class Stock(Base):
     momentum_3m = Column(Float, nullable=True)
     relative_strength = Column(Float, nullable=True)
     above_200dma = Column(Float, nullable=True)
-    volume_trend = Column(Float, nullable=True)
 
     debt_to_equity = Column(Float, nullable=True)
+    interest_coverage = Column(Float, nullable=True)
     current_ratio = Column(Float, nullable=True)
-    quick_ratio = Column(Float, nullable=True)
+    altman_z_proxy = Column(Float, nullable=True)
     beta = Column(Float, nullable=True)
     volatility = Column(Float, nullable=True)
-    max_drawdown = Column(Float, nullable=True)
     free_cashflow = Column(Float, nullable=True)
-    net_debt_to_ebitda = Column(Float, nullable=True)
-    held_percent_institutions = Column(Float, nullable=True)
-    recommendation_mean = Column(Float, nullable=True)
 
 
 class StockHistory(Base):

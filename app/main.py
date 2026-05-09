@@ -1,5 +1,5 @@
 from fastapi import FastAPI
-from sqlalchemy import select
+from sqlalchemy import select, text
 from sqlalchemy.orm import Session
 
 from app.api.routes import refresh as refresh_router
@@ -25,9 +25,12 @@ def startup_event() -> None:
 
     if settings.RESULT_CSV.exists():
         with SessionLocal() as db:
-            existing_stock = db.execute(select(Stock).limit(1)).scalar_one_or_none()
-            if existing_stock is None:
-                load_csv_to_db(db)
+            # Drop tables to ensure schema consistency
+            db.execute(text("DROP TABLE IF EXISTS stocks"))
+            db.execute(text("DROP TABLE IF EXISTS stock_history"))
+            db.commit()
+            init_db()  # Recreate tables
+            load_csv_to_db(db)
 
 
 app.include_router(stocks_router.router, prefix="/stocks", tags=["stocks"])
